@@ -3,98 +3,51 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Story Studio · Redesign Catalog</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/tokens.css" />
-    <link rel="stylesheet" href="assets/css/base.css" />
-    <link rel="stylesheet" href="assets/css/components.css" />
-    <script src="assets/js/theme.js" defer></script>
+    <title>Index — cafe_ai_studio_app</title>
+    <style>
+      body {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        color: #111;
+        background: #fff;
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 24px;
+      }
+      h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+      p.note { color: #666; margin: 0 0 24px; }
+      hr { border: 0; border-top: 1px solid #ddd; margin: 24px 0; }
+      ul { list-style: none; padding: 0; margin: 0; }
+      li { padding: 4px 0; }
+      a { color: #0066cc; text-decoration: underline; }
+      a:visited { color: #551a8b; }
+      code { background: #f4f4f4; padding: 1px 6px; border-radius: 3px; font-size: 12px; }
+    </style>
   </head>
   <body>
-    <header class="topbar">
-      <span class="logo">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg>
-      </span>
-      <span class="brand-name">STORY STUDIO</span>
-      <span class="badge-new">Redesign · Daum Cafe DS</span>
-      <span class="spacer"></span>
-      <span class="t-caption-md muted">v1 · 6 pages</span>
-      <button class="theme-toggle" data-theme-toggle aria-label="테마 전환">☾</button>
-    </header>
+    <h1>cafe_ai_studio_app — page index</h1>
+    <p class="note">
+      Story Studio 리디자인 시안 목록. 이 페이지는 네비게이션용이며 디자인 산출물이 아닙니다.
+    </p>
 
-    <main class="page">
-      <section style="margin-bottom: 32px">
-        <h1 class="t-display-lg" style="margin-bottom: 8px">리디자인 카탈로그</h1>
-        <p class="t-body-md body-color">
-          shorts-studio-staging.up.railway.app 의 실제 6개 화면을 Daum Cafe 디자인 시스템 토큰으로 재구성한 정적 시안입니다.
-          카드를 눌러 각 페이지로 이동하세요. 우측 상단 ☾ 로 라이트/다크 전환.
-        </p>
-      </section>
+    <hr />
 
-      <section style="margin-bottom: 32px">
-        <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+    <ul>
+      <li><a href="pages/auth.html">pages/auth.html</a> — 로그인 / 회원가입</li>
+      <li><a href="pages/dashboard.html">pages/dashboard.html</a> — 대시보드 (프로젝트 목록)</li>
+      <li><a href="pages/create.html">pages/create.html</a> — 새 프로젝트 (긴 옵션 폼)</li>
+      <li><a href="pages/storyboard.html">pages/storyboard.html</a> — 스토리보드 검토</li>
+      <li><a href="pages/editor.html">pages/editor.html</a> — 타임라인 에디터</li>
+      <li><a href="pages/prompts.html">pages/prompts.html</a> — 프롬프트 라이브러리</li>
+    </ul>
 
-          <a class="proj-card" href="pages/auth.html">
-            <div class="proj-thumb g1"><span class="material-icons" style="font-size:48px">login</span></div>
-            <div class="proj-body">
-              <div class="proj-name">로그인 / 회원가입</div>
-              <div class="proj-meta">/auth · 2-column · 도메인 게이트</div>
-            </div>
-          </a>
+    <hr />
 
-          <a class="proj-card" href="pages/dashboard.html">
-            <div class="proj-thumb g2"><span class="material-icons" style="font-size:48px">grid_view</span></div>
-            <div class="proj-body">
-              <div class="proj-name">대시보드</div>
-              <div class="proj-meta">/ · 히어로 + 최근 프로젝트 그리드</div>
-            </div>
-          </a>
-
-          <a class="proj-card" href="pages/create.html">
-            <div class="proj-thumb g3"><span class="material-icons" style="font-size:48px">auto_awesome</span></div>
-            <div class="proj-body">
-              <div class="proj-name">새 프로젝트</div>
-              <div class="proj-meta">/create · 긴 옵션 폼 + 스크립트 생성</div>
-            </div>
-          </a>
-
-          <a class="proj-card" href="pages/storyboard.html">
-            <div class="proj-thumb g4"><span class="material-icons" style="font-size:48px">view_module</span></div>
-            <div class="proj-body">
-              <div class="proj-name">스토리보드</div>
-              <div class="proj-meta">/storyboard · 씬 카드 검토</div>
-            </div>
-          </a>
-
-          <a class="proj-card" href="pages/editor.html">
-            <div class="proj-thumb g5"><span class="material-icons" style="font-size:48px">movie_edit</span></div>
-            <div class="proj-body">
-              <div class="proj-name">에디터</div>
-              <div class="proj-meta">/editor · 미디어 빈 + 프리뷰 + 타임라인</div>
-            </div>
-          </a>
-
-          <a class="proj-card" href="pages/prompts.html">
-            <div class="proj-thumb g6"><span class="material-icons" style="font-size:48px">collections_bookmark</span></div>
-            <div class="proj-body">
-              <div class="proj-name">프롬프트 라이브러리</div>
-              <div class="proj-meta">/prompts · 카드 그리드 + 상세 모달</div>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <section>
-        <div class="card">
-          <div class="card-title">디자인 시스템 메모</div>
-          <div class="card-body">
-            브랜드 보이스 = 단색 + 절제된 빨강. Cafe Red
-            <span class="brand">(#ed3e49)</span> 는 로고·랭킹·활성 탭·상승 상태에만, 주요 액션은 <b>검정 pill</b>.
-            탭은 8px sm radius, 카드는 16px, 버튼은 pill. 라이트/다크 한 시스템.
-          </div>
-        </div>
-      </section>
-    </main>
+    <p class="note">
+      Source: <a href="https://github.com/baekhahn/cafe_ai_studio_app">github.com/baekhahn/cafe_ai_studio_app</a>
+      ·
+      Design tokens: <code>html/daum-cafe.md</code>
+    </p>
   </body>
 </html>
