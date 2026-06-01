@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>프롬프트 라이브러리 · Story Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script src="../assets/js/theme.js" defer></script>
+    <style>
+      body { background: var(--color-surface-primary); }
+      .page-header h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+      .page-header p { font-size: 14px; color: var(--color-text-muted); font-weight: 500; }
+
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+      .pcard {
+        background: var(--color-canvas);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.18s ease;
+        display: flex;
+        flex-direction: column;
+      }
+      .pcard:hover { border-color: var(--color-hairline-soft); transform: translateY(-2px); }
+      .pcard-thumb {
+        width: 100%;
+        aspect-ratio: 9 / 14;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+        color: #fff;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      }
+      .pcard-cat {
+        position: absolute;
+        top: 12px; left: 12px;
+        padding: 4px 10px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        border-radius: var(--radius-pill);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .pcard-body { padding: 14px 16px 16px; }
+      .pcard-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pcard-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+      .pcard-tag {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        padding: 2px 8px;
+        background: var(--color-surface-primary);
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+      }
+
+      /* Modal */
+      .pmodal-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .pmodal {
+        background: var(--color-canvas);
+        border-radius: var(--radius-lg);
+        max-width: 920px;
+        width: 100%;
+        max-height: 88vh;
+        overflow: hidden;
+        display: flex;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      .pmodal-left {
+        flex: 0 0 44%;
+        background: linear-gradient(140deg, #ffc6ff 0%, #ffadad 100%);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 32px;
+        color: #fff;
+        font-size: 24px;
+        font-weight: 800;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      }
+      .pmodal-right {
+        flex: 1;
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow-y: auto;
+      }
+      .pmodal-close {
+        position: absolute;
+        top: 16px; right: 16px;
+        width: 32px; height: 32px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .meta-row { display: flex; gap: 6px; flex-wrap: wrap; }
+      .meta-pill {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        padding: 4px 10px;
+        background: var(--color-surface-primary);
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+      }
+      .modal-hint {
+        font-size: 13px;
+        color: var(--color-text-body);
+        line-height: 1.6;
+        padding: 12px 14px;
+        background: var(--color-surface-primary);
+        border-radius: var(--radius-md);
+      }
+      .upload-area {
+        border: 1.5px dashed var(--color-hairline-soft);
+        border-radius: var(--radius-md);
+        padding: 14px;
+        background: var(--color-surface-primary);
+        font-size: 12px;
+        color: var(--color-text-muted);
+        text-align: center;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="btn btn-ghost" href="dashboard.html" aria-label="대시보드"><span class="material-icons">arrow_back</span></a>
+      <span class="divider-v"></span>
+      <span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg></span>
+      <span class="brand-name">프롬프트 라이브러리</span>
+      <span class="spacer"></span>
+      <div class="search">
+        <span class="material-icons">search</span>
+        <input type="text" placeholder="프롬프트·태그 검색" />
+      </div>
+      <button class="theme-toggle" data-theme-toggle aria-label="테마 전환">☾</button>
+    </header>
+
+    <main class="page">
+      <div class="page-header" style="margin-bottom: 24px">
+        <h1>프롬프트 라이브러리</h1>
+        <p>검증된 프롬프트를 골라 바로 새 프로젝트로 시작하세요.</p>
+      </div>
+
+      <!-- Category chips -->
+      <div class="tabs" style="margin-bottom: 24px">
+        <button class="tab is-selected">전체 24</button>
+        <button class="tab">커뮤니티 썰 8</button>
+        <button class="tab">드라마 6</button>
+        <button class="tab">감성 5</button>
+        <button class="tab">유머 3</button>
+        <button class="tab">교양 2</button>
+      </div>
+
+      <section class="pgrid">
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #ffb5a7 0%, #fec89a 100%)">
+            <span class="pcard-cat">커뮤니티 썰</span>
+            소개팅 황당썰
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">소개팅 황당썰 · 음슴체</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">음슴체</span>
+              <span class="pcard-tag">치비</span>
+              <span class="pcard-tag">9:16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #a0c4ff 0%, #bdb2ff 100%)">
+            <span class="pcard-cat">드라마</span>
+            늦은 후회
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">늦은 후회 · 감정 몰입</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">드라마</span>
+              <span class="pcard-tag">시네마틱</span>
+              <span class="pcard-tag">2인</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #ffc6ff 0%, #ffadad 100%)">
+            <span class="pcard-cat">감성</span>
+            첫눈 오는 밤
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">첫눈 오는 밤 · 감성</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">감성</span>
+              <span class="pcard-tag">내추럴</span>
+              <span class="pcard-tag">9:16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #caffbf 0%, #9bf6ff 100%); color: #000; text-shadow: 0 2px 8px rgba(255,255,255,0.4)">
+            <span class="pcard-cat">유머</span>
+            팀장의 비밀
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">팀장의 비밀 · 드립 위주</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">유머</span>
+              <span class="pcard-tag">애니</span>
+              <span class="pcard-tag">9:16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #fdffb6 0%, #ffd6a5 100%); color: #000; text-shadow: 0 2px 8px rgba(255,255,255,0.4)">
+            <span class="pcard-cat">교양</span>
+            10초 경제
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">10초 경제 · 지식 전달</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">교양</span>
+              <span class="pcard-tag">미니멀</span>
+              <span class="pcard-tag">16:9</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #b8c0ff 0%, #e0aaff 100%)">
+            <span class="pcard-cat">드라마</span>
+            마지막 인사
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">마지막 인사 · 1인 독백</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">드라마</span>
+              <span class="pcard-tag">시네마틱</span>
+              <span class="pcard-tag">1인</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #ffb5a7 0%, #fec89a 100%)">
+            <span class="pcard-cat">커뮤니티 썰</span>
+            이상한 회사
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">이상한 회사 · 음슴체</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">음슴체</span>
+              <span class="pcard-tag">코믹</span>
+              <span class="pcard-tag">9:16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <div class="pcard-thumb" style="background: linear-gradient(140deg, #a0c4ff 0%, #bdb2ff 100%)">
+            <span class="pcard-cat">감성</span>
+            마지막 골목
+          </div>
+          <div class="pcard-body">
+            <div class="pcard-title">마지막 골목 · 1인칭</div>
+            <div class="pcard-tags">
+              <span class="pcard-tag">감성</span>
+              <span class="pcard-tag">그레인</span>
+              <span class="pcard-tag">3:4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Detail modal -->
+    <div class="pmodal-bg">
+      <div class="pmodal">
+        <div class="pmodal-left" style="position: relative">
+          <button class="pmodal-close" aria-label="닫기"><span class="material-icons" style="font-size:18px">close</span></button>
+          소개팅 황당썰
+        </div>
+        <div class="pmodal-right">
+          <h2 class="t-display-md" style="font-weight: 800">소개팅 황당썰 · 음슴체</h2>
+          <div class="meta-row">
+            <span class="meta-pill">커뮤니티 썰</span>
+            <span class="meta-pill">음슴체</span>
+            <span class="meta-pill">치비 스타일</span>
+            <span class="meta-pill">9:16</span>
+            <span class="meta-pill">약 30~40초</span>
+          </div>
+
+          <div class="modal-hint">
+            음슴체 + 빠른 컷 + 치비 일러스트. 도입 한 줄 훅 → 6~8개 씬으로 황당한 상황을 빠르게 전개합니다.
+            "전 남친", "전 직장", "전 친구" 등 인물 단어 하나만 바꿔도 새 영상 1편이 나옵니다.
+          </div>
+
+          <div>
+            <div class="t-caption-strong muted" style="margin-bottom: 6px">프롬프트</div>
+            <div class="code-box">topic: {USER_TOPIC}
+tone: eumseumche
+scene_count: 6-8
+style: chibi
+voice: tc_68f9c6a72f0f04a417bb136f
+aspect_ratio: 9:16
+hook_template: "그때 {SUBJECT}가 들어왔다"
+beats:
+  - hook
+  - setup
+  - twist
+  - reaction
+  - escape
+  - epilogue</div>
+          </div>
+
+          <div>
+            <div class="t-caption-strong muted" style="margin-bottom: 6px">사진 추가 (선택)</div>
+            <div class="upload-area">
+              ＋ 인물 사진을 드래그하거나 클릭해서 업로드<br/>
+              <span style="font-size: 10px">JPG · PNG · 최대 3장</span>
+            </div>
+          </div>
+
+          <div class="row" style="margin-top: auto; gap: 8px">
+            <button class="btn btn-secondary">복사</button>
+            <span class="spacer"></span>
+            <a class="btn btn-primary" href="create.html">이 프롬프트로 만들기 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

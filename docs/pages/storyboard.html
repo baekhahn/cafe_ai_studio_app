@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>스토리보드 · Story Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script src="../assets/js/theme.js" defer></script>
+    <style>
+      body { background: var(--color-surface-primary); }
+      .sb-page { max-width: 1200px; margin: 0 auto; padding: 32px; }
+      .sb-title-row { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+      .sb-title-input {
+        flex: 1; min-width: 280px;
+        height: 56px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 0 4px;
+        color: var(--color-text-primary);
+      }
+      .sb-title-input:focus { border-bottom: 2px solid var(--color-text-primary); }
+      .sb-stats { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); font-size: 13px; font-weight: 600; }
+
+      .sb-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .scene-card {
+        background: var(--color-canvas);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid transparent;
+        transition: all 0.12s ease;
+      }
+      .scene-card:hover { border-color: var(--color-hairline-soft); transform: translateY(-2px); }
+      .scene-num {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--color-text-primary);
+        color: var(--color-canvas);
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        font-size: 11px;
+        font-weight: 700;
+        position: absolute;
+        top: 12px; left: 12px;
+        z-index: 2;
+      }
+      .scene-thumb {
+        aspect-ratio: 9 / 14;
+        background: linear-gradient(140deg, var(--color-surface-primary), var(--color-surface-hover));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-muted);
+        font-weight: 700;
+        position: relative;
+      }
+      .scene-thumb.is-ready { color: #fff; }
+      .scene-thumb .play {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.92);
+        color: var(--color-text-primary);
+        display: inline-flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+      .scene-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+      .scene-script {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--color-text-primary);
+      }
+      .scene-meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: var(--color-text-muted);
+        font-weight: 600;
+      }
+      .scene-actions { display: flex; gap: 6px; margin-top: 4px; }
+      .ai-progress {
+        height: 4px;
+        background: var(--color-surface-primary);
+        border-radius: 100px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .ai-progress .fill {
+        height: 100%;
+        background: var(--color-text-primary);
+        border-radius: 100px;
+      }
+      .ai-progress.brand .fill { background: var(--color-primary); }
+
+      .footer-cta {
+        position: sticky;
+        bottom: 16px;
+        margin-top: 24px;
+        background: var(--color-canvas);
+        border-radius: var(--radius-pill);
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="btn btn-ghost" href="create.html" aria-label="설정"><span class="material-icons">arrow_back</span></a>
+      <span class="divider-v"></span>
+      <span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg></span>
+      <span class="brand-name">스토리보드</span>
+      <span class="crumb">/ 검토</span>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary"><span class="material-icons">tune</span>설정 수정</button>
+      <button class="btn btn-secondary"><span class="material-icons">refresh</span>다시 생성</button>
+      <button class="theme-toggle" data-theme-toggle aria-label="테마 전환">☾</button>
+    </header>
+
+    <main class="sb-page">
+      <div class="sb-title-row">
+        <input class="sb-title-input" value="소개팅에서 전 남친을 마주친 황당한 이야기" />
+        <span class="sb-stats">
+          <span class="material-icons">movie_filter</span>
+          8 장면 · 약 38초
+        </span>
+        <span class="badge"><span class="material-icons" style="font-size:14px">aspect_ratio</span>9:16</span>
+        <span class="badge">음슴체</span>
+        <span class="badge">치비 스타일</span>
+      </div>
+
+      <section class="sb-grid">
+        <!-- Scene 1 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #ffb5a7 0%, #fec89a 100%)">
+            <span class="scene-num">씬 1</span>
+            <div style="font-weight:800; font-size:18px; color:#fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3)">카페 앞 도착</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">소개팅 장소 앞 도착함. 떨림 반 기대 반.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>4.2s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+
+        <!-- Scene 2 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #a0c4ff 0%, #bdb2ff 100%)">
+            <span class="scene-num">씬 2</span>
+            <div style="font-weight:800; font-size:18px; color:#fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3)">자리 안내</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">직원이 자리로 안내함. 창가 자리.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>3.8s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+
+        <!-- Scene 3 (rendering) -->
+        <article class="scene-card">
+          <div class="scene-thumb">
+            <span class="scene-num">씬 3</span>
+            <span class="material-icons" style="font-size:36px">hourglass_top</span>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">상대방 등장. 어 잠깐, 이 사람…?</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">auto_awesome</span>
+              <span class="brand">이미지 생성 중 · 1/3</span>
+            </div>
+            <div class="ai-progress brand"><div class="fill" style="width:60%"></div></div>
+          </div>
+        </article>
+
+        <!-- Scene 4 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #ffc6ff 0%, #ffadad 100%)">
+            <span class="scene-num">씬 4</span>
+            <div style="font-weight:800; font-size:18px; color:#fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3)">눈 마주침</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">눈이 마주침. 그 사람 = 전 남친 확정.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>5.1s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+
+        <!-- Scene 5 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #caffbf 0%, #9bf6ff 100%)">
+            <span class="scene-num">씬 5</span>
+            <div style="font-weight:800; font-size:18px; color:#000; text-shadow: 0 2px 8px rgba(255,255,255,0.4)">정적</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">둘 다 굳어버림. 정적 5초.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>4.5s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+
+        <!-- Scene 6 (waiting) -->
+        <article class="scene-card">
+          <div class="scene-thumb">
+            <span class="scene-num">씬 6</span>
+            <span class="material-icons" style="font-size:36px">image</span>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">"…안녕" "…어 응 안녕"</div>
+            <div class="scene-meta muted">대기 중</div>
+          </div>
+        </article>
+
+        <!-- Scene 7 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #fdffb6 0%, #ffd6a5 100%)">
+            <span class="scene-num">씬 7</span>
+            <div style="font-weight:800; font-size:18px; color:#000; text-shadow: 0 2px 8px rgba(255,255,255,0.4)">탈출 시도</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">화장실 다녀온다고 도망. 그대로 귀가.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>4.8s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+
+        <!-- Scene 8 -->
+        <article class="scene-card">
+          <div class="scene-thumb is-ready" style="background: linear-gradient(140deg, #b8c0ff 0%, #e0aaff 100%)">
+            <span class="scene-num">씬 8</span>
+            <div style="font-weight:800; font-size:18px; color:#fff; text-shadow: 0 2px 8px rgba(0,0,0,0.3)">앱 삭제</div>
+            <div class="play"><span class="material-icons">play_arrow</span></div>
+          </div>
+          <div class="scene-body">
+            <div class="scene-script">집 와서 소개팅 앱 그대로 삭제함. 끝.</div>
+            <div class="scene-meta">
+              <span class="material-icons" style="font-size:14px">schedule</span>3.6s
+              <span>·</span>
+              <span class="material-icons" style="font-size:14px">mic</span>Moonjung
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <div class="footer-cta">
+        <span class="row" style="gap:8px">
+          <span class="material-icons brand">auto_awesome</span>
+          <span style="font-weight:700">6 / 8 장면 준비 완료</span>
+        </span>
+        <span class="spacer"></span>
+        <button class="btn btn-secondary"><span class="material-icons">stop_circle</span>중단</button>
+        <a class="btn btn-primary btn-lg" href="editor.html">에디터로 보내기 →</a>
+      </div>
+    </main>
+  </body>
+</html>

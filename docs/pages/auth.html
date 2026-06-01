@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>로그인 · Story Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script src="../assets/js/theme.js" defer></script>
+    <style>
+      body { display: flex; min-height: 100vh; }
+      .auth { display: flex; width: 100%; min-height: 100vh; }
+      .auth-brand {
+        flex: 1 1 56%;
+        background: var(--color-text-primary);
+        color: var(--color-canvas);
+        padding: 64px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+      }
+      .auth-brand::before {
+        content: '';
+        position: absolute;
+        top: -120px; right: -80px;
+        width: 380px; height: 380px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        opacity: 0.35;
+        filter: blur(60px);
+      }
+      .auth-brand > * { position: relative; z-index: 1; }
+      .auth-brand-top { display: flex; align-items: center; gap: 10px; }
+      .auth-brand-top .logo {
+        width: 36px; height: 36px;
+        background: var(--color-primary);
+        border-radius: var(--radius-sm);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .auth-eyebrow {
+        font-size: var(--fs-caption-strong);
+        font-weight: var(--fw-caption-strong);
+        color: var(--color-primary);
+        margin-bottom: 16px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .auth-brand h1 {
+        font-size: 52px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin-bottom: 20px;
+      }
+      .auth-brand p {
+        font-size: 17px;
+        line-height: 1.6;
+        opacity: 0.7;
+        font-weight: 400;
+        margin-bottom: 40px;
+      }
+      .auth-features { display: flex; flex-direction: column; gap: 14px; }
+      .auth-feature { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; opacity: 0.85; }
+      .auth-feature .icn {
+        width: 32px; height: 32px;
+        border-radius: var(--radius-sm);
+        background: rgba(255,255,255,0.12);
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .auth-feature .icn .material-icons { font-size: 18px; }
+      .auth-foot { font-size: 12px; opacity: 0.5; }
+
+      .auth-form-area {
+        flex: 0 0 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px;
+        background: var(--color-canvas);
+      }
+      .auth-form-inner { width: 100%; max-width: 380px; }
+      .auth-back {
+        display: inline-flex; align-items: center; gap: 4px;
+        margin-bottom: 24px;
+        color: var(--color-text-muted);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .auth-head { margin-bottom: 28px; }
+      .auth-head h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+      .auth-head p { font-size: 15px; color: var(--color-text-muted); font-weight: 500; }
+
+      .ff { margin-bottom: 16px; }
+      .ff label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 8px; color: var(--color-text-secondary); }
+      .auth-info {
+        margin-top: 24px;
+        padding: 16px;
+        background: var(--color-surface-primary);
+        border-radius: var(--radius-md);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .auth-info .material-icons { color: var(--color-primary); font-size: 18px; margin-top: 1px; }
+      .auth-info-text { font-size: 12px; color: var(--color-text-body); line-height: 1.55; font-weight: 500; }
+      .auth-info-text b { font-weight: 700; color: var(--color-text-primary); }
+
+      @media (max-width: 900px) {
+        .auth-brand { display: none; }
+        .auth-form-area { flex: 1; padding: 32px 24px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth">
+      <!-- LEFT brand -->
+      <aside class="auth-brand">
+        <div class="auth-brand-top">
+          <span class="logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg>
+          </span>
+          <span style="font-size:17px; font-weight:800; letter-spacing:-0.02em">STORY STUDIO</span>
+        </div>
+
+        <div>
+          <div class="auth-eyebrow">AI로 만드는 숏폼</div>
+          <h1>주제 하나만<br/>입력하면 끝</h1>
+          <p>AI가 스크립트부터 이미지, 나레이션, 자막까지<br/>자동으로 만들어드려요.</p>
+          <div class="auth-features">
+            <div class="auth-feature"><span class="icn"><span class="material-icons">auto_awesome</span></span>AI 스크립트 · 씬 자동 분할</div>
+            <div class="auth-feature"><span class="icn"><span class="material-icons">image</span></span>15가지 이미지 스타일</div>
+            <div class="auth-feature"><span class="icn"><span class="material-icons">mic</span></span>고품질 한국어 TTS</div>
+            <div class="auth-feature"><span class="icn"><span class="material-icons">subtitles</span></span>자동 자막 + 타이밍 맞춤</div>
+          </div>
+        </div>
+
+        <div class="auth-foot">© 2026 Story Studio · Powered by AI</div>
+      </aside>
+
+      <!-- RIGHT form -->
+      <section class="auth-form-area">
+        <div class="auth-form-inner">
+          <a class="auth-back" href="../index.html">← 인덱스로</a>
+
+          <div class="auth-head">
+            <h2>다시 오셨네요</h2>
+            <p>계정으로 로그인해주세요</p>
+          </div>
+
+          <div class="seg" style="margin-bottom: 24px">
+            <button class="seg-btn is-active">로그인</button>
+            <button class="seg-btn">회원가입</button>
+          </div>
+
+          <div class="ff">
+            <label>이메일</label>
+            <input class="input" type="email" placeholder="name@axzcorp.com" />
+          </div>
+          <div class="ff">
+            <label>비밀번호</label>
+            <input class="input" type="password" placeholder="비밀번호" />
+          </div>
+
+          <button class="btn btn-primary btn-xl btn-full">로그인</button>
+
+          <div class="auth-info">
+            <span class="material-icons">info</span>
+            <div class="auth-info-text">
+              <b>@axzcorp.com</b> 도메인 이메일만 가입할 수 있어요
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+            <button class="theme-toggle" data-theme-toggle aria-label="테마 전환">☾</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

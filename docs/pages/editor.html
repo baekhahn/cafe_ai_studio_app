@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>에디터 · Story Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script src="../assets/js/theme.js" defer></script>
+    <style>
+      body {
+        background: var(--editor-canvas);
+        color: var(--editor-text);
+        display: grid;
+        grid-template-rows: 64px 1fr 220px;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .editor-topbar {
+        background: var(--editor-surface);
+        border-bottom: 1px solid var(--editor-line);
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--editor-text);
+      }
+      .editor-topbar .brand-name { color: var(--editor-text); }
+      .editor-topbar .crumb { color: var(--editor-text-muted); }
+      .proj-name-input {
+        height: 36px;
+        padding: 0 14px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        color: var(--editor-text);
+        font-size: 14px;
+        font-weight: 700;
+        min-width: 220px;
+        outline: none;
+      }
+      .proj-name-input:hover { background: rgba(255,255,255,0.05); }
+      .proj-name-input:focus { background: rgba(255,255,255,0.08); border-color: var(--editor-line); }
+
+      .e-btn {
+        height: 32px;
+        padding: 0 12px;
+        background: transparent;
+        color: var(--editor-text-muted);
+        border-radius: var(--radius-sm);
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .e-btn:hover { background: rgba(255,255,255,0.06); color: var(--editor-text); }
+      .e-btn .material-icons { font-size: 16px; }
+      .e-btn.is-primary {
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+      }
+      .e-btn.is-primary:hover { background: var(--color-primary-hover); }
+      .e-btn.is-ink {
+        background: #fff;
+        color: #000;
+      }
+      .e-btn.is-ink:hover { background: #e6e6e6; }
+
+      .editor-main {
+        display: grid;
+        grid-template-columns: 240px 1fr 280px;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      /* Media bin (left) */
+      .media-panel {
+        background: var(--editor-surface);
+        border-right: 1px solid var(--editor-line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .panel-header {
+        padding: 12px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--editor-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid var(--editor-line);
+      }
+      .drop-zone {
+        margin: 12px;
+        border: 1px dashed var(--editor-line);
+        border-radius: var(--radius-sm);
+        padding: 24px 12px;
+        text-align: center;
+        font-size: 11px;
+        color: var(--editor-text-muted);
+        font-weight: 600;
+        line-height: 1.6;
+        cursor: pointer;
+      }
+      .drop-zone:hover { background: rgba(255,255,255,0.04); }
+      .media-list {
+        padding: 0 12px 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        overflow-y: auto;
+        flex: 1;
+        align-content: start;
+      }
+      .media-item {
+        aspect-ratio: 1 / 1;
+        border-radius: 6px;
+        background: linear-gradient(140deg, #4f46e5, #818cf8);
+        font-size: 9px;
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: flex-end;
+        padding: 6px;
+        cursor: grab;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      }
+      .media-item.g2 { background: linear-gradient(140deg, #ef4444, #f59e0b); }
+      .media-item.g3 { background: linear-gradient(140deg, #10b981, #34d399); }
+      .media-item.g4 { background: linear-gradient(140deg, #ec4899, #f472b6); }
+      .media-item.audio { background: var(--editor-surface-2); color: var(--editor-text-muted); align-items: center; justify-content: center; }
+
+      /* Preview (center) */
+      .preview-panel {
+        background: var(--editor-canvas);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .preview-stage {
+        position: relative;
+        width: min(420px, 80%);
+        aspect-ratio: 9 / 16;
+        background: linear-gradient(140deg, #ffc6ff 0%, #ffadad 100%);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 800;
+        font-size: 22px;
+        box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+        overflow: hidden;
+      }
+      .preview-stage .subtitle {
+        position: absolute;
+        bottom: 12%;
+        left: 8%; right: 8%;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.55);
+        line-height: 1.3;
+      }
+      .preview-controls {
+        margin-top: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--editor-surface);
+        padding: 6px 10px;
+        border-radius: var(--radius-pill);
+      }
+      .time-display {
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 12px;
+        color: var(--editor-text-muted);
+        font-weight: 600;
+        padding: 0 8px;
+      }
+
+      /* Properties (right) */
+      .props-panel {
+        background: var(--editor-surface);
+        border-left: 1px solid var(--editor-line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .prop-group {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--editor-line);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .prop-group h4 {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--editor-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 0;
+      }
+      .prop-row { display: flex; align-items: center; gap: 10px; }
+      .prop-row label { font-size: 12px; color: var(--editor-text-muted); width: 56px; font-weight: 600; }
+      .prop-input {
+        flex: 1;
+        height: 30px;
+        background: var(--editor-canvas);
+        border: 1px solid var(--editor-line);
+        border-radius: 6px;
+        color: var(--editor-text);
+        padding: 0 8px;
+        font-size: 12px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        outline: none;
+      }
+      .prop-input:focus { border-color: var(--color-primary); }
+      .speed-chips { display: flex; gap: 4px; }
+      .speed-chips button {
+        flex: 1;
+        padding: 4px 6px;
+        font-size: 10px;
+        font-weight: 700;
+        background: var(--editor-canvas);
+        color: var(--editor-text);
+        border: 1px solid var(--editor-line);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .speed-chips button.is-active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+      .trans-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 6px;
+      }
+      .trans-preview {
+        aspect-ratio: 16 / 10;
+        background: var(--editor-canvas);
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        cursor: pointer;
+        border: 1px solid var(--editor-line);
+      }
+      .trans-preview:hover { border-color: var(--color-primary); }
+      .trans-preview .label { font-size: 10px; font-weight: 700; }
+      .trans-preview .icn { font-size: 16px; color: var(--editor-text-muted); }
+
+      .effect-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+      .effect-chips button {
+        height: 28px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--editor-canvas);
+        color: var(--editor-text);
+        border: 1px solid var(--editor-line);
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      .effect-chips button.is-active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+      /* Timeline (bottom) */
+      .timeline-area {
+        background: var(--editor-surface);
+        border-top: 1px solid var(--editor-line);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .timeline-toolbar {
+        height: 40px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid var(--editor-line);
+      }
+      .timeline-body { flex: 1; display: grid; grid-template-columns: 120px 1fr; min-height: 0; overflow: hidden; }
+      .track-headers { background: var(--editor-surface); border-right: 1px solid var(--editor-line); display: flex; flex-direction: column; }
+      .track-head {
+        height: 44px;
+        padding: 0 12px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--editor-text-muted);
+        border-bottom: 1px solid var(--editor-line);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .track-head .material-icons { font-size: 14px; }
+      .timeline-tracks { position: relative; overflow-x: auto; background: var(--editor-canvas); }
+      .ruler {
+        height: 24px;
+        background: var(--editor-surface);
+        border-bottom: 1px solid var(--editor-line);
+        display: flex;
+        align-items: flex-end;
+        padding-bottom: 4px;
+        font-family: ui-monospace, SFMono-Regular, monospace;
+        font-size: 9px;
+        color: var(--editor-text-muted);
+        position: relative;
+      }
+      .ruler .tick { position: absolute; bottom: 4px; padding-left: 4px; border-left: 1px solid var(--editor-line); height: 12px; line-height: 12px; }
+      .track-lane {
+        height: 44px;
+        border-bottom: 1px solid var(--editor-line);
+        position: relative;
+      }
+      .clip {
+        position: absolute;
+        top: 6px;
+        bottom: 6px;
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 10px;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: grab;
+        overflow: hidden;
+      }
+      .clip.video.s1 { background: linear-gradient(140deg, #ffb5a7, #fec89a); color: #000; }
+      .clip.video.s2 { background: linear-gradient(140deg, #a0c4ff, #bdb2ff); }
+      .clip.video.s3 { background: linear-gradient(140deg, #ffc6ff, #ffadad); }
+      .clip.video.s4 { background: linear-gradient(140deg, #caffbf, #9bf6ff); color: #000; }
+      .clip.audio { background: #4f46e5; }
+      .clip.text { background: #18191c; border: 1px solid var(--editor-line); color: var(--editor-text); }
+      .clip.is-selected { box-shadow: 0 0 0 2px var(--color-primary); }
+      .playhead {
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 2px;
+        background: var(--color-primary);
+        pointer-events: none;
+        z-index: 5;
+      }
+      .playhead::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -6px;
+        width: 14px; height: 14px;
+        background: var(--color-primary);
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top toolbar -->
+    <header class="editor-topbar">
+      <a class="e-btn" href="dashboard.html" title="대시보드"><span class="material-icons">arrow_back</span></a>
+      <span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg></span>
+      <span class="brand-name">STORY STUDIO</span>
+      <button class="e-btn" title="프로젝트 전환"><span class="material-icons">folder</span><span class="material-icons">expand_more</span></button>
+      <input class="proj-name-input" value="소개팅에서 전 남친을 마주친 황당한 이야기" spellcheck="false" />
+      <span class="spacer"></span>
+
+      <button class="e-btn"><span class="material-icons">aspect_ratio</span>9:16</button>
+      <span style="width:1px; height:20px; background: var(--editor-line)"></span>
+      <button class="e-btn" title="Undo"><span class="material-icons">undo</span></button>
+      <button class="e-btn" title="Redo"><span class="material-icons">redo</span></button>
+      <span style="width:1px; height:20px; background: var(--editor-line)"></span>
+      <button class="e-btn"><span class="material-icons">save</span>저장</button>
+      <button class="e-btn is-ink"><span class="material-icons">movie</span>내보내기</button>
+      <span style="width:1px; height:20px; background: var(--editor-line)"></span>
+      <a class="e-btn" href="auth.html" title="로그아웃"><span class="material-icons">logout</span></a>
+    </header>
+
+    <!-- Main 3-column -->
+    <div class="editor-main">
+      <!-- LEFT media bin -->
+      <aside class="media-panel">
+        <div class="panel-header">
+          <span class="material-icons" style="font-size:14px">folder_open</span>
+          미디어
+          <span class="spacer"></span>
+          <button class="e-btn" style="padding: 2px 4px"><span class="material-icons" style="font-size:14px">add</span></button>
+        </div>
+        <div class="drop-zone">파일을 드래그하거나<br/>클릭하여 추가</div>
+        <div class="media-list">
+          <div class="media-item">씬1</div>
+          <div class="media-item g2">씬2</div>
+          <div class="media-item g3">씬3</div>
+          <div class="media-item g4">씬4</div>
+          <div class="media-item">씬5</div>
+          <div class="media-item g2">씬6</div>
+          <div class="media-item audio"><span class="material-icons" style="font-size:18px">music_note</span></div>
+          <div class="media-item audio"><span class="material-icons" style="font-size:18px">mic</span></div>
+        </div>
+      </aside>
+
+      <!-- CENTER preview -->
+      <section class="preview-panel">
+        <div class="preview-stage">
+          씬 4
+          <div class="subtitle">눈이 마주쳤다.<br/>그 사람…</div>
+        </div>
+        <div class="preview-controls">
+          <button class="e-btn"><span class="material-icons">skip_previous</span></button>
+          <button class="e-btn is-primary" style="border-radius: 100px; width: 36px; padding: 0; justify-content: center"><span class="material-icons">play_arrow</span></button>
+          <button class="e-btn"><span class="material-icons">skip_next</span></button>
+          <span class="time-display">00:12.4 / 00:38.0</span>
+          <button class="e-btn">1.0x</button>
+        </div>
+      </section>
+
+      <!-- RIGHT properties -->
+      <aside class="props-panel">
+        <div class="prop-group">
+          <h4>타이밍</h4>
+          <div class="prop-row"><label>시작</label><input class="prop-input" type="text" value="8.4" /></div>
+          <div class="prop-row"><label>길이</label><input class="prop-input" type="text" value="5.1" /></div>
+          <div class="prop-row" style="align-items: flex-start">
+            <label style="padding-top: 4px">배속</label>
+            <div style="flex:1; display:flex; flex-direction:column; gap:6px">
+              <div class="row" style="gap:6px">
+                <input type="range" min="0.25" max="3" step="0.05" value="1" style="flex:1; accent-color: var(--color-primary)" />
+                <span style="font-size: 11px; font-weight: 700; color: var(--color-primary); min-width: 36px; text-align: right">1.00x</span>
+              </div>
+              <div class="speed-chips">
+                <button>0.5x</button>
+                <button class="is-active">1x</button>
+                <button>1.5x</button>
+                <button>2x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prop-group">
+          <h4>변환</h4>
+          <div class="prop-row"><label>X</label><input class="prop-input" type="text" value="0" /></div>
+          <div class="prop-row"><label>Y</label><input class="prop-input" type="text" value="0" /></div>
+          <div class="prop-row"><label>스케일</label><input class="prop-input" type="text" value="1.0" /></div>
+          <div class="prop-row"><label>투명도</label><input type="range" min="0" max="1" step="0.05" value="1" style="flex:1; accent-color: var(--color-primary)" /></div>
+        </div>
+
+        <div class="prop-group">
+          <h4>모션 효과</h4>
+          <div class="effect-chips">
+            <button>없음</button>
+            <button class="is-active">↗ 줌인</button>
+            <button>↙ 줌아웃</button>
+            <button>→ 패닝좌</button>
+            <button>← 패닝우</button>
+          </div>
+        </div>
+
+        <div class="prop-group">
+          <h4>전환 효과</h4>
+          <p style="font-size: 11px; color: var(--editor-text-muted); margin: 0; line-height: 1.5">
+            클릭하면 클립 뒤에 0.3초 전환 클립 추가
+          </p>
+          <div class="trans-grid">
+            <div class="trans-preview"><span class="icn material-icons">blur_on</span><div class="label">페이드</div></div>
+            <div class="trans-preview"><span class="icn material-icons">zoom_in</span><div class="label">줌 인</div></div>
+            <div class="trans-preview"><span class="icn material-icons">zoom_out</span><div class="label">줌 아웃</div></div>
+            <div class="trans-preview"><span class="icn material-icons">arrow_back</span><div class="label">슬라이드 ←</div></div>
+            <div class="trans-preview"><span class="icn material-icons">arrow_forward</span><div class="label">슬라이드 →</div></div>
+            <div class="trans-preview"><span class="icn material-icons">swap_horiz</span><div class="label">와이프</div></div>
+          </div>
+        </div>
+
+        <div class="prop-group">
+          <button class="btn btn-secondary btn-full" style="color: var(--color-danger); border-color: rgba(237,62,73,0.4)">
+            <span class="material-icons">delete</span>클립 삭제
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Timeline -->
+    <section class="timeline-area">
+      <div class="timeline-toolbar">
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">add</span>영상</button>
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">add</span>오디오</button>
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">add</span>텍스트</button>
+        <span style="width:1px; height: 16px; background: var(--editor-line)"></span>
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">content_cut</span>자르기</button>
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">content_copy</span></button>
+        <button class="e-btn"><span class="material-icons" style="font-size: 14px">content_paste</span></button>
+        <button class="e-btn" style="color: var(--color-danger)"><span class="material-icons" style="font-size: 14px">delete</span></button>
+        <span class="spacer"></span>
+        <span style="font-size: 10px; color: var(--editor-text-muted); font-weight: 700">줌</span>
+        <input type="range" min="20" max="300" value="100" style="width: 120px; accent-color: var(--color-primary)" />
+      </div>
+
+      <div class="timeline-body">
+        <div class="track-headers">
+          <div class="track-head"></div>
+          <div class="track-head"><span class="material-icons">movie</span>V1</div>
+          <div class="track-head"><span class="material-icons">music_note</span>A1</div>
+          <div class="track-head"><span class="material-icons">subtitles</span>T1</div>
+        </div>
+        <div class="timeline-tracks">
+          <div class="ruler">
+            <span class="tick" style="left: 0%">0s</span>
+            <span class="tick" style="left: 13%">5s</span>
+            <span class="tick" style="left: 26%">10s</span>
+            <span class="tick" style="left: 39%">15s</span>
+            <span class="tick" style="left: 52%">20s</span>
+            <span class="tick" style="left: 65%">25s</span>
+            <span class="tick" style="left: 78%">30s</span>
+            <span class="tick" style="left: 91%">35s</span>
+          </div>
+          <div class="track-lane">
+            <div class="clip video s1" style="left: 0%; width: 11%">씬1 · 4.2s</div>
+            <div class="clip video s2" style="left: 11%; width: 10%">씬2</div>
+            <div class="clip video s3 is-selected" style="left: 22%; width: 13%">씬4 · 5.1s</div>
+            <div class="clip video s4" style="left: 36%; width: 12%">씬5</div>
+            <div class="clip video s1" style="left: 49%; width: 12%">씬7</div>
+            <div class="clip video s2" style="left: 62%; width: 9%">씬8</div>
+          </div>
+          <div class="track-lane">
+            <div class="clip audio" style="left: 0%; width: 91%"><span class="material-icons" style="font-size: 12px">graphic_eq</span>나레이션 (Moonjung)</div>
+          </div>
+          <div class="track-lane">
+            <div class="clip text" style="left: 0%; width: 11%">자막 1</div>
+            <div class="clip text" style="left: 11%; width: 10%">자막 2</div>
+            <div class="clip text" style="left: 22%; width: 13%">자막 3</div>
+            <div class="clip text" style="left: 36%; width: 12%">자막 4</div>
+            <div class="clip text" style="left: 49%; width: 12%">자막 5</div>
+            <div class="clip text" style="left: 62%; width: 9%">자막 6</div>
+          </div>
+          <div class="playhead" style="left: 32%"></div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

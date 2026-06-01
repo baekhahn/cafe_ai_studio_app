@@ -1,0 +1,120 @@
+/* Daum Cafe Design Tokens — Story Studio redesign
+ * Source: /html/daum-cafe.md (frontmatter)
+ * Light + dark, single token system
+ */
+
+:root {
+  /* Brand */
+  --color-primary: #ed3e49;
+  --color-primary-hover: #c83942;
+  --color-primary-pressed: #b3323a;
+  --color-primary-disabled: #aeaeb2;
+  --color-accent-blue: #4881f7;
+
+  /* Action ink (black pill buttons) */
+  --color-ink-button: #000000;
+  --color-ink-button-hover: #333333;
+  --color-ink-button-pressed: #222222;
+
+  /* Surfaces */
+  --color-canvas: #ffffff;
+  --color-surface-primary: #f8f8f8;
+  --color-surface-secondary: #fbfbfb;
+  --color-surface-hover: #f1f1f1;
+  --color-surface-pressed: #ebebeb;
+
+  /* Lines */
+  --color-hairline: #efefef;
+  --color-hairline-soft: rgba(0, 0, 0, 0.08);
+
+  /* Text */
+  --color-text-primary: #000000;
+  --color-text-secondary: #333333;
+  --color-text-body: #697080;
+  --color-text-muted: #8c92a1;
+
+  /* Inverse */
+  --color-on-primary: #ffffff;
+  --color-on-ink: #ffffff;
+
+  /* Semantic */
+  --color-up: #ed3e49;
+  --color-down: #4881f7;
+  --color-neutral: #aeaeb2;
+  --color-danger: #ed3e49;
+  --color-success: #00b876;
+
+  /* Editor-only dark surface (timeline/preview) — even in light theme */
+  --editor-canvas: #18191c;
+  --editor-surface: #202124;
+  --editor-surface-2: #2a2b2e;
+  --editor-line: rgba(255, 255, 255, 0.08);
+  --editor-text: #ffffff;
+  --editor-text-muted: #a5a5ad;
+
+  /* Typography */
+  --font-family: "Pretendard Variable", "Pretendard", -apple-system, system-ui,
+    "Segoe UI", Roboto, "Apple SD Gothic Neo", sans-serif;
+
+  --fs-display-md: 20px;  --fw-display-md: 700;  --lh-display-md: 28px;
+  --fs-display-lg: 28px;  --fw-display-lg: 800;  --lh-display-lg: 36px;
+  --fs-title-lg: 20px;    --fw-title-lg: 600;    --lh-title-lg: 28px;
+  --fs-title-md: 18px;    --fw-title-md: 700;    --lh-title-md: 24px;
+  --fs-title-sm: 16px;    --fw-title-sm: 700;    --lh-title-sm: 24px;
+  --fs-body-md: 14px;     --fw-body-md: 400;     --lh-body-md: 20px;
+  --fs-button-md: 14px;   --fw-button-md: 700;   --lh-button-md: 20px;
+  --fs-caption-md: 12px;  --fw-caption-md: 500;  --lh-caption-md: 16px;
+  --fs-caption-strong: 10px; --fw-caption-strong: 600; --lh-caption-strong: 16px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-base: 16px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+}
+
+[data-theme="dark"] {
+  --color-primary: #db5353;
+  --color-primary-hover: #c84444;
+  --color-primary-pressed: #b73a3a;
+  --color-accent-blue: #007aff;
+
+  --color-ink-button: #ffffff;
+  --color-ink-button-hover: #e6e6e6;
+  --color-ink-button-pressed: #d4d4d4;
+
+  --color-canvas: #000000;
+  --color-surface-primary: #252629;
+  --color-surface-secondary: #202124;
+  --color-surface-hover: #2a2b2e;
+  --color-surface-pressed: #303134;
+
+  --color-hairline: #202124;
+  --color-hairline-soft: rgba(255, 255, 255, 0.1);
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #dddddd;
+  --color-text-body: #a5a5ad;
+  --color-text-muted: #67676d;
+
+  --color-on-primary: #ffffff;
+  --color-on-ink: #000000;
+
+  --color-up: #db5353;
+  --color-down: #007aff;
+
+  --editor-canvas: #000000;
+  --editor-surface: #18191c;
+  --editor-surface-2: #202124;
+}

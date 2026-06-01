@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>대시보드 · Story Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/tokens.css" />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <script src="../assets/js/theme.js" defer></script>
+  </head>
+  <body style="background: var(--color-surface-primary)">
+    <header class="topbar">
+      <a class="row" href="../index.html" style="gap:8px; text-decoration:none">
+        <span class="logo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 4v16l14-8L5 4z" fill="#fff"/></svg></span>
+        <span class="brand-name">STORY STUDIO</span>
+      </a>
+      <span class="crumb">/ 대시보드</span>
+      <span class="spacer"></span>
+      <a class="btn btn-ghost" href="prompts.html"><span class="material-icons">auto_awesome</span>프롬프트 갤러리</a>
+      <a class="btn btn-ghost" href="auth.html"><span class="material-icons">logout</span>로그아웃</a>
+      <span class="divider-v"></span>
+      <span class="user-chip">
+        <span class="avatar">A</span>
+        admin1@axzcorp.com
+      </span>
+      <button class="theme-toggle" data-theme-toggle aria-label="테마 전환">☾</button>
+    </header>
+
+    <main class="page">
+      <!-- Hero -->
+      <section class="hero" style="margin-bottom: 32px">
+        <span class="accent"></span>
+        <div>
+          <h1>오늘은 어떤 영상을 만들어볼까요?</h1>
+          <p>주제만 입력하면 AI가 스크립트 · 이미지 · 자막까지 자동으로</p>
+        </div>
+        <a class="cta" href="create.html">
+          <span class="material-icons">add</span>새 프로젝트
+        </a>
+      </section>
+
+      <!-- Filter row -->
+      <div class="row" style="margin-bottom: 20px; gap: 8px; flex-wrap: wrap">
+        <h2 class="t-display-md" style="margin-right: 12px">최근 프로젝트</h2>
+        <div class="tabs">
+          <button class="tab is-selected">전체 19</button>
+          <button class="tab">9:16 16</button>
+          <button class="tab">3:4 5</button>
+          <button class="tab">16:9 1</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="t-caption-md muted">정렬 · 최근 수정 ▾</span>
+      </div>
+
+      <!-- Projects grid -->
+      <section style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g1">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">들켰다</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">들켰다</div>
+            <div class="proj-meta">1080 × 1920 · 어제</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g2">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">박스 10일</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">박스 10일</div>
+            <div class="proj-meta">1080 × 1920 · 2일 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g3">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">개 막기</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">개 막기</div>
+            <div class="proj-meta">1080 × 1920 · 3일 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g4">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">이상한 회사</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">이상한 회사</div>
+            <div class="proj-meta">1080 × 1920 · 1주 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g5">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>16:9</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">소개팅 이별</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">소개팅 이별</div>
+            <div class="proj-meta">1920 × 1080 · 1주 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g6">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">악당 처치 기원</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">악당 처치 기원</div>
+            <div class="proj-meta">1080 × 1920 · 2주 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g1">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>9:16</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">그 사람이야</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">그 사람이야</div>
+            <div class="proj-meta">1080 × 1920 · 2주 전</div>
+          </div>
+        </a>
+
+        <a class="proj-card" href="editor.html">
+          <div class="proj-thumb g2">
+            <span class="proj-chip"><span class="material-icons">aspect_ratio</span>3:4</span>
+            <button class="proj-del" aria-label="삭제"><span class="material-icons">delete</span></button>
+            <span style="font-weight:800; font-size:18px">침대의 진실</span>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">침대의 진실</div>
+            <div class="proj-meta">1080 × 1440 · 3주 전</div>
+          </div>
+        </a>
+
+        <!-- New project card -->
+        <a class="proj-card" href="create.html" style="border: 1px dashed var(--color-hairline-soft); background: transparent">
+          <div class="proj-thumb" style="background: var(--color-surface-secondary); color: var(--color-text-muted)">
+            <div class="col" style="align-items:center; gap:8px">
+              <span class="material-icons" style="font-size:36px">add_circle</span>
+              <span style="font-weight:700">새 프로젝트</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-name">＋ 새 프로젝트</div>
+            <div class="proj-meta">주제만 입력하면 AI가 자동으로</div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Empty state (alternate) -->
+      <section style="margin-top: 32px">
+        <div class="card">
+          <div class="card-title">이번 주 자주 쓴 톤</div>
+          <div class="row" style="flex-wrap: wrap; gap: 8px; margin-top: 12px">
+            <span class="pill is-selected">음슴체</span>
+            <span class="pill">감성</span>
+            <span class="pill">드라마</span>
+            <span class="pill">유머</span>
+            <span class="pill">교양</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
